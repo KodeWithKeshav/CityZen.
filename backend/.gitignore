@@ -52,3 +52,8 @@ Thumbs.db
 # Build outputs
 dist/
 build/
+
+# Field-validation exports (V1-V7) -- may contain real citizen-submitted
+# data pulled live from Supabase (descriptions, GPS, photo URLs); never
+# committed. See scripts/validation/README.md.
+scripts/validation/out/
