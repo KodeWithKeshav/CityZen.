@@ -1,0 +1,247 @@
+{
+  "paperSupplement": "S2 -- reproducible end-to-end smoke test",
+  "generatedAt": "2026-12-08T15:56:54.414Z",
+  "gitCommitHash": "9f3e91731b1056a468bd634ab3edcb402326d3d8",
+  "testLocation": {
+    "name": "Chennai, India",
+    "latitude": 13.0827,
+    "longitude": 80.2707
+  },
+  "testIncident": {
+    "id": "paper-smoke-test",
+    "hazard_type_code": "flooded_road",
+    "centroid_latitude": 13.0827,
+    "centroid_longitude": 80.2707,
+    "status": "open",
+    "last_observed_at": "2026-12-08T15:56:40.954Z"
+  },
+  "ambulanceBaselineFacility": {
+    "name": "Rajiv Gandhi Government General Hospital (fixed, documented test facility)",
+    "type": "hospital",
+    "latitude": 13.0836,
+    "longitude": 80.2745
+  },
+  "results": {
+    "floodRetentionIndex": {
+      "available": true,
+      "retentionIndex": 0.7082385846292938,
+      "retentionTier": "slow",
+      "basis": {
+        "method": "AHP-weighted sum over available factors only (floodRetentionConfig.RETENTION_FACTOR_WEIGHTS); unavailable factors excluded and remaining weights renormalized, never treated as zero retention.",
+        "factorsUsed": [
+          "slope",
+          "soilSaturation",
+          "rainfallLoading"
+        ],
+        "renormalizedWeightSum": 0.689655172413793,
+        "inputs": {
+          "slope": {
+            "slopeDeg": 0.4326320873159799,
+            "elevationM": 10.026667,
+            "resolutionM": 250,
+            "source": "open-elevation (NASA/USGS SRTM, resampled)"
+          },
+          "soil": {
+            "rootWetness": 0.6,
+            "surfaceWetness": 0.54,
+            "cumulativeRainfallMm": 76.99999999999999,
+            "windowStart": "20261119",
+            "windowEnd": "20261205",
+            "source": "NASA POWER (power.larc.nasa.gov), community=AG"
+          },
+          "drainage": {
+            "available": false,
+            "reason": "timeout of 8000ms exceeded"
+          },
+          "history": {
+            "available": false,
+            "reason": "no supabase client passed"
+          }
+        },
+        "note": "No live global soil-texture/hydrologic-soil-group source is used here (ISRIC SoilGrids REST API is currently paused) -- soilSaturation is NASA POWER live soil-wetness instead, which plays the same \"how much more water can the ground absorb\" role as the USDA SCS method's Antecedent Moisture Condition."
+      }
+    },
+    "weather": {
+      "current": {
+        "temp": 25.5,
+        "feelsLike": 27.9,
+        "humidity": 75,
+        "windSpeed": 12.7,
+        "condition": "Overcast",
+        "weatherCode": 3,
+        "isDay": 0,
+        "precipitation": 0
+      },
+      "forecast": [
+        {
+          "date": "2026-12-08",
+          "minTemp": 23.5,
+          "maxTemp": 29.1,
+          "condition": "Overcast",
+          "weatherCode": 3,
+          "rainProbability": 0
+        },
+        {
+          "date": "2026-12-09",
+          "minTemp": 24,
+          "maxTemp": 29.9,
+          "condition": "Overcast",
+          "weatherCode": 3,
+          "rainProbability": 0
+        },
+        {
+          "date": "2026-12-10",
+          "minTemp": 22.9,
+          "maxTemp": 29.4,
+          "condition": "Fog",
+          "weatherCode": 45,
+          "rainProbability": 0
+        },
+        {
+          "date": "2026-12-11",
+          "minTemp": 21.5,
+          "maxTemp": 29.6,
+          "condition": "Fog",
+          "weatherCode": 45,
+          "rainProbability": 0
+        },
+        {
+          "date": "2026-12-12",
+          "minTemp": 21.4,
+          "maxTemp": 29.3,
+          "condition": "Fog",
+          "weatherCode": 45,
+          "rainProbability": 0
+        },
+        {
+          "date": "2026-12-13",
+          "minTemp": 21.1,
+          "maxTemp": 30,
+          "condition": "Fog",
+          "weatherCode": 45,
+          "rainProbability": 2
+        },
+        {
+          "date": "2026-12-14",
+          "minTemp": 21.2,
+          "maxTemp": 31,
+          "condition": "Overcast",
+          "weatherCode": 3,
+          "rainProbability": 2
+        }
+      ],
+      "isHeavyRainExpected": false,
+      "alertMessage": null,
+      "location": "Chennai"
+    },
+    "seismicRisk": {
+      "available": true,
+      "hasRecentQuake": false,
+      "secondaryCollapseRisk": false,
+      "liquefactionAnomalyFlag": false,
+      "vs30": {
+        "vs30Ms": 360,
+        "siteClass": "D",
+        "soilLabel": "stiff soil (NEHRP C/D boundary)"
+      },
+      "basis": "No USGS M>=3.5 earthquakes within 250km in the past 7 days; local terrain site class D (est. Vs30 ~360 m/s from SRTM slope)"
+    },
+    "landslideTrigger": {
+      "available": true,
+      "mode": "landslide",
+      "hazardTypeCode": "flooded_road",
+      "riskScore": 0.005,
+      "riskTier": "low",
+      "responderSafetyWarning": false,
+      "advisory": "Low hillslope failure susceptibility on current terrain.",
+      "inputs": {
+        "slopeDeg": 0.43,
+        "rootWetness": 0.6,
+        "cumulativeRainfallMm": 77,
+        "isHeavyRainExpected": false,
+        "seismicMmi": 0
+      },
+      "basis": "NASA LHASA slope-wetness trigger (SRTM slope 0.4°, NASA POWER soil saturation 60%, 14d rainfall 77.0mm) — Low hillslope failure susceptibility on current terrain."
+    },
+    "pavementWashout": {
+      "available": true,
+      "mode": "pavement_washout",
+      "hazardTypeCode": "flooded_road",
+      "riskScore": 0.532,
+      "riskTier": "high",
+      "responderSafetyWarning": true,
+      "advisory": "HIGH WASHOUT ACCELERATION: water infiltration under pavement likely to rapidly widen pothole / undermine roadbed; prioritize temporary patching or barricade.",
+      "inputs": {
+        "rootWetness": 0.6,
+        "cumulativeRainfallMm": 77,
+        "isHeavyRainExpected": false,
+        "retentionTier": "slow",
+        "potholeDepthCm": null,
+        "potholeAreaCm2": null
+      },
+      "basis": "Subgrade washout assessment (subgrade wetness 60% (NASA POWER), 14d rainfall 77.0mm, drainage retention \"slow\") — HIGH WASHOUT ACCELERATION: water infiltration under pavement likely to rapidly widen pothole / undermine roadbed; prioritize temporary patching or barricade."
+    },
+    "compoundCascades": {
+      "available": true,
+      "activeCount": 1,
+      "highestSeverity": "moderate",
+      "cascades": [
+        {
+          "type": "stagnant_water_health",
+          "severity": "moderate",
+          "title": "Stagnant-Water Public Health Advisory",
+          "recommendedAgency": "Public Health / Municipal Sanitation",
+          "relatedIncidentId": null,
+          "basis": "\"slow\" drainage retention combined with warm temperatures (29.1°C) elevates post-flood waterborne sanitation and mosquito-breeding risk; schedule dewatering & larvicide follow-up."
+        }
+      ],
+      "telemetry": {
+        "weather": {
+          "maxGust48hKmh": 42.1,
+          "maxApparent48hC": 31.8,
+          "currentTempC": 25.5,
+          "source": "Open-Meteo Forecast API"
+        },
+        "glofas": {
+          "peakDischargeM3s": 0,
+          "meanDischargeM3s": 0,
+          "surgeRatio": null,
+          "source": "Copernicus GloFAS via Open-Meteo Flood API"
+        }
+      }
+    },
+    "osrmAmbulanceBaseline": {
+      "applicable": true,
+      "available": true,
+      "source": "OSRM (OpenStreetMap road network, alternative-corridor analysis)",
+      "facility": {
+        "name": "Rajiv Gandhi Government General Hospital (fixed, documented test facility)",
+        "type": "hospital",
+        "latitude": 13.0836,
+        "longitude": 80.2745
+      },
+      "routesEvaluated": 1,
+      "baselineMinutes": 1.8,
+      "singleDetourExtraMinutes": 0,
+      "compoundDetourExtraMinutes": 0,
+      "isTopologicalCutSet": false,
+      "isCompoundCutSet": false,
+      "compoundingIncidentIds": [],
+      "compoundingIncidentCount": 0,
+      "networkIsolationScore": 0.22,
+      "basis": "OSM road routing (OSRM, 1 corridor(s)) to hospital (Rajiv Gandhi Government General Hospital (fixed, documented test facility)), baseline 1.8 min — primary emergency corridor remains clear (alternate local access available)"
+    }
+  },
+  "unavailableFeeds": [
+    {
+      "step": "floodRetentionIndex",
+      "path": "basis.inputs.drainage",
+      "reason": "timeout of 8000ms exceeded"
+    },
+    {
+      "step": "floodRetentionIndex",
+      "path": "basis.inputs.history",
+      "reason": "no supabase client passed"
+    }
+  ]
+}
