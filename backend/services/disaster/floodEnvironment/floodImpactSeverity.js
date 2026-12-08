@@ -98,4 +98,4 @@ function computeImpactSeverity(severityScore, retention) {
   };
 }
 
-module.exports = { computeImpactSeverity, IMPACT_TIERS, getImpactTier, MAX_RETENTION_AMPLIFICATION };
+module.exports = { computeImpactSeverity, IMPACT_TIERS, getImpactTier, MAX_RETENTION_AMPLIFICATION, RETENTION_TIER_MIDPOINT };

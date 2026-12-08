@@ -297,5 +297,12 @@ module.exports = {
   estimateMmiAllen2012,
   computeAftershockProbability,
   SEISMIC_RELEVANT_HAZARDS,
+  RJ_A,
+  RJ_B,
+  RJ_P,
+  RJ_C_DAYS,
+  MIN_MAGNITUDE,
+  SEARCH_RADIUS_KM,
+  LOOKBACK_DAYS,
 };
 

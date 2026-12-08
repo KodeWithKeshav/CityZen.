@@ -162,4 +162,4 @@ function computeTimeAndChangeDimension(incident, evidenceLog) {
   };
 }
 
-module.exports = { computePriority, RECENCY_HALF_LIFE_HOURS };
+module.exports = { computePriority, RECENCY_HALF_LIFE_HOURS, MAX_TREND_ADJUSTMENT, TREND_NOISE_FLOOR };

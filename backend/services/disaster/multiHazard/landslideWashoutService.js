@@ -257,5 +257,8 @@ module.exports = {
   assessPavementWashout,
   LANDSLIDE_HAZARDS,
   WASHOUT_HAZARDS,
+  SLOPE_MODERATE_DEG,
+  SLOPE_HIGH_DEG,
+  SLOPE_VERY_STEEP_DEG,
 };
 

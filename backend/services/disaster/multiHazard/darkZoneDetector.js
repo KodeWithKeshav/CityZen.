@@ -308,5 +308,8 @@ module.exports = {
   scoreDarkZone,
   fetchIodaRegionalOutages,
   OBSERVATION_WINDOW_HOURS,
+  SEVERITY_WEIGHT,
+  AREA_EXPOSURE_WEIGHT,
+  MAX_ZONE_EVAL_RADIUS_KM,
 };
 
