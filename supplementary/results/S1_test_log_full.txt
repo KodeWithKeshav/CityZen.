@@ -1,0 +1,178 @@
+CityZen-Disaster backend test log (full suite)
+Commit this fix is applied on top of: 1d3fe26cf5134e23fe01ea91ad8e2e3b5abe130a
+Run date: 2026-12-22
+
+No supplementary/S1_test_log.txt exists anywhere in this repository as of this run, so
+this file is new and nothing existing was overwritten or touched.
+
+Command: npm test (= npx jest) in backend/. Jest's own test/setupTestEnv.js strips every
+live third-party credential from process.env before each test file runs, so this is
+representative of a from-scratch clone with no backend/.env file present.
+
+============================================================
+BEFORE (baseline, commit 1d3fe26, before this fix): 36 of 512 tests failing
+============================================================
+Test Suites: 9 failed, 26 passed, 35 total
+Tests:       36 failed, 476 passed, 512 total
+
+Failing suites, with the cause found for every failing test in each:
+
+FAIL __tests__/integration/emotion.routes.test.js (5/5 tests failing)
+FAIL __tests__/integration/statistics.routes.test.js (5/5 tests failing)
+FAIL __tests__/integration/locationPriority.routes.test.js (10/10 tests failing)
+FAIL __tests__/integration/guestVotes.routes.test.js (4/6 tests failing outright; the
+      other 2 only "passed" because Express's generic 404 for an unmounted route
+      happened to match their expected 404, not because real guest-vote logic ran)
+  -> Root cause (all four files): every one of these tests calls a route
+     (/api/emotion, /api/statistics, /api/guest-votes, /api/location-priority) that
+     server.js's own comment block says was "intentionally left UNMOUNTED ... per the
+     redesign's explicit instruction" during the "Post-Disaster Damage Intelligence
+     redesign" commit (054ee0c). These routes are not part of the live app; the test
+     files were never removed when the routes were disconnected. Fix: removed all four
+     test files (see "Changes made" below).
+
+FAIL __tests__/system/citizenAdminJourney.e2e.test.js (1/3 tests failing)
+  -> Its one failing test ("full workflow: signup -> login -> draft analysis -> guest
+     vote -> feedback -> admin review") chains through the same retired routes above
+     plus routes/admin.js, routes/adminMinimal.js and routes/transparency.js, all also
+     intentionally unmounted by the same redesign. Fix: removed only that one test;
+     the file's other 2 tests (which only touch the still-live /api/auth/profile
+     route) were left exactly as they were and still pass.
+
+FAIL __tests__/integration/feedback.routes.test.js (4/12 tests failing)
+  -> routes/feedback.js (unchanged, still live) checks
+     `rating === undefined || rating === null || rating === ''` for the "required
+     field" error (deliberately not a falsy check, so rating 0 is not treated as
+     missing) and replies "Rating must be an integer between 1 and 5" for an
+     out-of-range rating. The tests expected an older message ("rating must be
+     between 1 and 5") and assumed rating 0 was caught by the required-field check.
+     Fix: updated the 4 expected-message regexes to match current, unchanged app
+     behavior.
+
+FAIL __tests__/integration/health.routes.test.js (1/4 tests failing)
+  -> Expected the old "CivicStack" brand name in the root route's welcome message.
+     The same redesign commit (054ee0c) intentionally changed this message to
+     "Post-Disaster Damage Intelligence API". Fix: updated the expected regex.
+
+FAIL __tests__/integration/auth.routes.test.js (3/21 tests failing)
+  -> "rejects an email that already exists": routes/auth.js (unchanged) returns 409
+     Conflict for a duplicate account, consistent with its duplicate-phone branch a
+     few lines below (also 409). The test expected 400. Fix: updated expected status
+     to 409.
+  -> "rejects a nonexistent account" (login) and "returns 404 ... user no longer
+     exists" (profile): both tests queued a Supabase-mock error for a .maybeSingle()
+     lookup (e.g. `{ data: null, error: { message: 'no rows' } }`). Real supabase-js's
+     .maybeSingle() returns `{ data: null, error: null }` for zero matching rows - it
+     only sets `error` for an actual database failure, which is exactly how
+     routes/auth.js (unchanged) tells "no such user" (401/404) apart from a real
+     error (500). The mocked input didn't match .maybeSingle()'s real behavior, so the
+     route's correct 500 branch fired. Fix: changed both queued mocks to
+     `{ data: null, error: null }`, matching the already-passing "incorrect password"
+     test's own pattern a few lines above.
+
+FAIL __tests__/unit/voteService.test.js (3/11 tests failing)
+  -> services/voteService.js's findExistingVote() (unchanged) ends its query with
+     `.limit(1)`, not `.single()`/`.maybeSingle()`, so real Supabase always returns
+     `data` as an array there; the code correctly does
+     `Array.isArray(data) && data.length > 0 ? data[0] : null`. Three tests queued the
+     mocked "existing vote" as a bare object (`data: {...}`) instead of an array
+     (`data: [{...}]`), so `Array.isArray(data)` was always false and every one of
+     these tests silently took the "no existing vote" code path instead of the one
+     they meant to exercise (update/delete), producing a wrong boolean, a TypeError
+     reading `.values` off an update call that never happened, and a deep-equality
+     mismatch. Fix: wrapped the 3 queued `data` values in arrays.
+
+None of the 36 failures were caused by a bug in current, live app code. Nothing in
+services/disaster/, services/disaster/floodEnvironment/, services/ahp.js, or any
+scoring/weight/threshold/formula was touched to make any of this pass.
+
+============================================================
+Changes made (test files only; no app/service code changed)
+============================================================
+Removed (tests for routes this repo's own server.js comment says are intentionally
+unmounted / no longer part of the live app):
+  - __tests__/integration/emotion.routes.test.js (all 5 tests)
+  - __tests__/integration/statistics.routes.test.js (all 5 tests)
+  - __tests__/integration/locationPriority.routes.test.js (all 10 tests)
+  - __tests__/integration/guestVotes.routes.test.js (all 6 tests)
+  - __tests__/system/citizenAdminJourney.e2e.test.js: removed only the test named
+    "full workflow: signup -> login -> draft analysis -> guest vote -> feedback ->
+    admin review" (its other 2 tests are untouched and still pass)
+
+Updated expected values/messages to match current, unchanged app behavior:
+  - __tests__/integration/health.routes.test.js
+  - __tests__/integration/feedback.routes.test.js
+  - __tests__/integration/auth.routes.test.js
+
+Fixed a mock-data shape bug (object vs. array) so the test exercises the intended
+code path:
+  - __tests__/unit/voteService.test.js
+
+============================================================
+AFTER (this fix): full npm test output
+============================================================
+Test Suites: 31 passed, 31 total
+Tests:       485 passed, 485 total
+Snapshots:   0 total
+Ran all test suites.
+
+(512 baseline tests - 27 removed tests [5+5+10+6+1] = 485, exactly matching the total
+above; no test was deleted to silence a failure without the cause above being found
+and recorded first.)
+
+Per-suite breakdown (all 31 passed; "PASS" omitted per line since every line passed):
+__tests__/unit/paperEquations.test.js (18 tests)
+__tests__/unit/voteService.test.js (11 tests)
+__tests__/unit/paperConstants.test.js (127 tests)
+__tests__/unit/validationScripts.test.js (16 tests)
+__tests__/integration/health.routes.test.js (4 tests)
+services/perceptualHash.test.js (10 tests)
+__tests__/unit/multiHazardIntelligence.test.js (17 tests)
+routes/__tests__/translateAndChatbot.test.js (7 tests)
+__tests__/system/citizenAdminJourney.e2e.test.js (2 tests)
+__tests__/integration/feedback.routes.test.js (12 tests)
+__tests__/unit/textAuthenticityService.test.js (12 tests)
+__tests__/unit/duplicateComplaintService.test.js (24 tests)
+services/potholeGeometryMath.test.js (17 tests)
+__tests__/unit/priorityConfig.test.js (27 tests)
+__tests__/unit/floodEnvironment.test.js (19 tests)
+services/dynamicPriority/__tests__/fairScheduler.test.js (11 tests)
+__tests__/unit/emotionAnalysisService.test.js (13 tests)
+services/__tests__/translationService.test.js (5 tests)
+services/dynamicPriority/__tests__/detectionMeasurement.test.js (7 tests)
+__tests__/unit/authMiddleware.test.js (8 tests)
+__tests__/unit/disasterPotholeGeometry.test.js (7 tests)
+services/dynamicPriority/__tests__/measurementGate.test.js (5 tests)
+__tests__/unit/floodIntelligenceNovelty.test.js (19 tests)
+__tests__/unit/incidentConsolidation.test.js (10 tests)
+services/dynamicPriority/__tests__/trendFilter.test.js (9 tests)
+__tests__/unit/ahp.test.js (15 tests)
+services/geoProjection.test.js (9 tests)
+__tests__/unit/chatbotKnowledgeMatcher.test.js (10 tests)
+__tests__/integration/auth.routes.test.js (18 tests)
+services/__tests__/cityzenWorkflow.smoke.test.js (2 tests)
+__tests__/unit/disasterPriorityEngine.test.js (14 tests)
+
+============================================================
+Disaster/paper scoring suites, run alone (unchanged by this fix)
+============================================================
+Command: npx jest __tests__/unit/incidentConsolidation.test.js
+         __tests__/unit/disasterPriorityEngine.test.js
+         __tests__/unit/floodEnvironment.test.js
+         __tests__/unit/floodIntelligenceNovelty.test.js
+         __tests__/unit/multiHazardIntelligence.test.js
+
+Test Suites: 5 passed, 5 total
+Tests:       79 passed, 79 total
+
+This is the paper's "79 tests in five suites": incidentConsolidation (10, the
+consolidation algorithm), disasterPriorityEngine (14, the priority score),
+floodEnvironment (19, the retention index) plus its companion
+floodIntelligenceNovelty (19, the AHP sanity/validation checks for the same
+retention-index weights), and multiHazardIntelligence (17, the dark-zone score).
+`git diff 1d3fe26 --stat` on these 5 test files, their corresponding service files
+(services/disaster/incidentConsolidation.js, services/disaster/priorityEngine.js,
+services/priorityConfig.js, services/disaster/floodEnvironment/, services/disaster/
+multiHazard/darkZoneDetector.js, services/ahp.js), and
+services/disaster/floodEnvironment/{soilMoistureService,elevationService,
+drainageProximityService}.js is empty: none of them changed.
