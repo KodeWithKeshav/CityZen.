@@ -49,7 +49,9 @@ describe('POST /api/auth/signup', () => {
   test('rejects an email that already exists (business-rule boundary)', async () => {
     mockSupabase.queueResult('users', { data: { id: 'existing-user' }, error: null });
     const res = await request(app).post('/api/auth/signup').send(validBody);
-    expect(res.status).toBe(400);
+    // routes/auth.js returns 409 Conflict for a duplicate account, consistent
+    // with its duplicate-phone branch (same status code) further down.
+    expect(res.status).toBe(409);
     expect(res.body.success).toBe(false);
     expect(res.body.message).toMatch(/already exists/i);
   });
@@ -107,7 +109,11 @@ describe('POST /api/auth/login', () => {
   });
 
   test('rejects a nonexistent account with the same generic message (no user enumeration)', async () => {
-    mockSupabase.queueResult('users', { data: null, error: { message: 'no rows' } });
+    // Real supabase-js's .maybeSingle() (what routes/auth.js's login lookup
+    // uses) returns { data: null, error: null } for zero matching rows - it
+    // only sets `error` for a real database error, which is exactly how the
+    // route tells "no such user" (401) apart from a genuine failure (500).
+    mockSupabase.queueResult('users', { data: null, error: null });
     const res = await request(app).post('/api/auth/login').send({ email: 'nobody@example.com', password: 'whatever' });
     expect(res.status).toBe(401);
     expect(res.body.message).toMatch(/invalid email or password/i);
@@ -150,7 +156,10 @@ describe('GET /api/auth/profile (auth-failure boundary cases)', () => {
 
   test('returns 404 when the token is valid but the user no longer exists', async () => {
     const token = jwt.sign({ userId: 'deleted-user' }, process.env.JWT_SECRET);
-    mockSupabase.queueResult('users', { data: null, error: { message: 'not found' } });
+    // Same .maybeSingle() semantics as the login test above: no matching
+    // row is { data: null, error: null }, which is what makes the route's
+    // own "user not found" (404) branch run instead of its 500 branch.
+    mockSupabase.queueResult('users', { data: null, error: null });
     const res = await request(app).get('/api/auth/profile').set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(404);
   });
