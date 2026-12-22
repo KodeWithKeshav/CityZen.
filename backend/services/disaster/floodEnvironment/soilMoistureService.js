@@ -75,14 +75,17 @@ function validValues(series) {
   return Object.values(series).filter((v) => Number.isFinite(v) && v !== FILL_VALUE);
 }
 
-async function getSoilMoistureAndRainfall(lat, lon) {
+async function getSoilMoistureAndRainfall(lat, lon, asOfDate) {
   const latitude = Number(lat);
   const longitude = Number(lon);
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
     return { available: false, reason: 'invalid coordinates' };
   }
 
-  const end = new Date();
+  // asOfDate lets a caller (e.g. a historical replay) anchor the trailing
+  // window to a past date instead of today; every existing call site omits
+  // it and keeps today's behavior unchanged.
+  const end = asOfDate ? new Date(asOfDate) : new Date();
   end.setUTCDate(end.getUTCDate() - NRT_LAG_DAYS);
   const start = new Date(end);
   start.setUTCDate(start.getUTCDate() - WINDOW_DAYS);
