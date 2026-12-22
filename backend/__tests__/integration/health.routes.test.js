@@ -30,7 +30,9 @@ describe('GET /', () => {
   test('returns the API welcome message and mounted route list', async () => {
     const res = await request(app).get('/');
     expect(res.status).toBe(200);
-    expect(res.body.message).toMatch(/CivicStack/);
+    // Welcome message rebranded in the "Post-Disaster Damage Intelligence
+    // redesign" commit (server.js), which dropped the old "CivicStack" name.
+    expect(res.body.message).toMatch(/Post-Disaster Damage Intelligence/);
     expect(Array.isArray(res.body.endpoints)).toBe(true);
   });
 });

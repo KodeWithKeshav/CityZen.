@@ -37,17 +37,16 @@ describe('POST /api/feedback/submit', () => {
   test.each([6, -1, 10])('rejects an out-of-range rating value: %p (boundary case)', async (rating) => {
     const res = await request(app).post('/api/feedback/submit').send({ complaintId: 'complaint-1', rating });
     expect(res.status).toBe(400);
-    expect(res.body.message).toMatch(/rating must be between 1 and 5/i);
+    expect(res.body.message).toMatch(/rating must be an integer between 1 and 5/i);
   });
 
-  test('rejects rating: 0 (boundary case - falsy value is caught by the earlier required-field check)', async () => {
-    // `if (!complaintId || !rating)` treats a rating of 0 as "missing"
-    // (0 is falsy in JS) before the explicit 1-5 range check ever runs -
-    // still a 400, just via the "required fields" message rather than the
-    // "must be between 1 and 5" one.
+  test('rejects rating: 0 (boundary case - 0 is not treated as a missing field)', async () => {
+    // The required-field check explicitly compares against undefined/null/''
+    // (not a falsy check), so a rating of 0 passes it and is caught by the
+    // explicit 1-5 range check instead, with that check's own message.
     const res = await request(app).post('/api/feedback/submit').send({ complaintId: 'complaint-1', rating: 0 });
     expect(res.status).toBe(400);
-    expect(res.body.message).toMatch(/complaintId and rating are required/i);
+    expect(res.body.message).toMatch(/rating must be an integer between 1 and 5/i);
   });
 
   test.each([1, 5])('accepts the inclusive rating boundary values: %p', async (rating) => {
