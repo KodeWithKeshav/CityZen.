@@ -49,7 +49,11 @@ describe('castUpvote', () => {
   });
 
   test('no-ops (does not insert again) when the identity already has an upvote', async () => {
-    supabase.queueResult('complaint_votes', { data: { id: 'vote-1', vote_type: 'upvote' }, error: null });
+    // findExistingVote's query ends in .limit(1), not .single()/.maybeSingle(),
+    // so Supabase always hands back `data` as an array - matching that here
+    // (rather than a bare object) is what lets findExistingVote's own
+    // Array.isArray(data) check see this as an existing vote.
+    supabase.queueResult('complaint_votes', { data: [{ id: 'vote-1', vote_type: 'upvote' }], error: null });
     supabase.queueResult('complaint_votes', { count: 3, error: null });
     supabase.queueResult('complaints', { data: null, error: null });
 
@@ -61,7 +65,8 @@ describe('castUpvote', () => {
   });
 
   test('flips an existing downvote to an upvote', async () => {
-    supabase.queueResult('complaint_votes', { data: { id: 'vote-1', vote_type: 'downvote' }, error: null });
+    // See the array-shape note in the "no-ops" test above.
+    supabase.queueResult('complaint_votes', { data: [{ id: 'vote-1', vote_type: 'downvote' }], error: null });
     supabase.queueResult('complaint_votes', { error: null }); // update
     supabase.queueResult('complaint_votes', { count: 2, error: null });
     supabase.queueResult('complaints', { data: null, error: null });
@@ -103,7 +108,8 @@ describe('toggleUpvote', () => {
   });
 
   test('voting again removes the existing upvote and returns action "unvoted"', async () => {
-    supabase.queueResult('complaint_votes', { data: { id: 'vote-1', vote_type: 'upvote' }, error: null });
+    // See the array-shape note in castUpvote's "no-ops" test above.
+    supabase.queueResult('complaint_votes', { data: [{ id: 'vote-1', vote_type: 'upvote' }], error: null });
     supabase.queueResult('complaint_votes', { error: null }); // delete
     supabase.queueResult('complaint_votes', { count: 0, error: null });
     supabase.queueResult('complaints', { data: null, error: null });
