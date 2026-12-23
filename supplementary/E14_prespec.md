@@ -126,7 +126,7 @@ task, so this is a simple mean, not an AHP or any other fitted combination.
 **a. Within-event Spearman, per event and pooled.** For each feature and the
 composite: Spearman correlation against `hours_if_stated`, computed
 separately within each event (n = that event's count of localities with
-`hours_if_stated` stated: A=9, B=8, C=11, total 28 — Madipakkam, Adyar,
+`hours_if_stated` stated: A=8, B=8, C=12, total 28 — Madipakkam, Adyar,
 Thiruvanmiyur have no stated hours). Also a **pooled** version: within each
 event, rank both the feature and `hours_if_stated` (fractional ranks, ties
 averaged) among that event's localities with hours stated; pool the 28
