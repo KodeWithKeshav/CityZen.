@@ -1,0 +1,50 @@
+[
+  {
+    "density": "dense",
+    "threshold": 0.5,
+    "diffF1": 0.00001452319849387651,
+    "diffFm": -0.000006403844604374598,
+    "diffFs": -0.00007524454477048081,
+    "flag": ""
+  },
+  {
+    "density": "dense",
+    "threshold": 0.65,
+    "diffF1": 0.0003480125257090405,
+    "diffFm": -0.0005501529720279841,
+    "diffFs": -0.00015302218821727775,
+    "flag": ""
+  },
+  {
+    "density": "medium",
+    "threshold": 0.5,
+    "diffF1": 0,
+    "diffFm": 0,
+    "diffFs": 0,
+    "flag": ""
+  },
+  {
+    "density": "medium",
+    "threshold": 0.65,
+    "diffF1": 0,
+    "diffFm": 0,
+    "diffFs": 0,
+    "flag": ""
+  },
+  {
+    "density": "sparse",
+    "threshold": 0.5,
+    "diffF1": 0,
+    "diffFm": 0,
+    "diffFs": 0,
+    "flag": ""
+  },
+  {
+    "density": "sparse",
+    "threshold": 0.65,
+    "diffF1": 0,
+    "diffFm": 0,
+    "diffFs": 0,
+    "flag": ""
+  }
+]
