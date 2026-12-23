@@ -15,6 +15,7 @@ const { analyzeTextAuthenticityBlended } = require('../../services/disaster/text
 const { computeImageHash } = require('../../services/perceptualHash');
 const { validateObservationEvidence, explainObservationEvidence } = require('../../services/disaster/evidenceVerification');
 const { findMatchingIncident } = require('../../services/disaster/incidentConsolidation');
+const { getConsolidationThreshold } = require('../../config/consolidationConfig');
 const { computePriority } = require('../../services/disaster/priorityEngine');
 const { estimatePotholeGeometry } = require('../../services/disaster/potholeGeometry');
 const { computeFloodRetentionIndex } = require('../../services/disaster/floodEnvironment/floodRetentionIndex');
@@ -170,7 +171,10 @@ router.post('/submit', async (req, res) => {
     }
 
     // 5. Incident consolidation: does this observation describe an
-    // already-tracked incident, or a new one?
+    // already-tracked incident, or a new one? Read the threshold once so
+    // the decision and the evidence-log row below (step 8) agree on
+    // exactly the same value even if the env is edited mid-request.
+    const consolidationThresholdUsed = getConsolidationThreshold();
     const matchedIncident = await findMatchingIncident({
       supabase,
       hazardTypeCode,
@@ -178,6 +182,7 @@ router.post('/submit', async (req, res) => {
       longitude: lon,
       description,
       photoHash,
+      consolidationThreshold: consolidationThresholdUsed,
     });
 
     let incident = matchedIncident;
@@ -263,6 +268,17 @@ router.post('/submit', async (req, res) => {
       ? Math.max(0.3, Math.min(1, geometry.result.confidence))
       : (Number.isFinite(modelConfidence) ? Math.max(0.3, Math.min(1, modelConfidence)) : 0.5);
 
+    // Consolidation decision metadata -- recorded on every evidence-log row
+    // (new incident or merge alike) so a retuned CONSOLIDATION_THRESHOLD
+    // never changes past behaviour silently: the exact threshold and, when
+    // there was a candidate to score against, the match score it was
+    // compared against are preserved alongside the evidence they produced.
+    const consolidationMeta = {
+      threshold: consolidationThresholdUsed,
+      matchScore: matchedIncident ? matchedIncident._matchScore : null,
+      merged: !isNewIncident,
+    };
+
     const { error: evidenceLogErr } = await supabase.from('incident_evidence_log').insert({
       incident_id: incident.id,
       observation_id: observation.id,
@@ -270,8 +286,8 @@ router.post('/submit', async (req, res) => {
       trust_weight: measurementTrust,
       source: isNewIncident ? 'citizen_report' : 'duplicate_photo',
       raw_payload: geometry.status === 'completed'
-        ? { verification, authenticityScore: authenticity.authenticityScore, geometry }
-        : { verification, authenticityScore: authenticity.authenticityScore },
+        ? { verification, authenticityScore: authenticity.authenticityScore, geometry, consolidation: consolidationMeta }
+        : { verification, authenticityScore: authenticity.authenticityScore, consolidation: consolidationMeta },
       crop_phash: photoHash,
     });
     if (evidenceLogErr) console.error('⚠️ Failed to record incident_evidence_log row:', evidenceLogErr.message);

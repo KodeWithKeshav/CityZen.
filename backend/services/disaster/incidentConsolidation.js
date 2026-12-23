@@ -16,32 +16,30 @@
  * with a lightweight token-overlap text-similarity score (textSimilarity.js)
  * -- no ML model, no forecasting, just "do these two descriptions plausibly
  * describe the same physical incident".
+ *
+ * The accept/reject threshold on the combined match score is operator-
+ * configurable (CONSOLIDATION_THRESHOLD, see config/consolidationConfig.js)
+ * rather than fixed in code -- every call logs which threshold decided the
+ * outcome, and every evidence-log row written for the decision (see
+ * routes/disaster/observations.js) records it too, so a retuned threshold
+ * never changes past behaviour silently.
  */
 
 const { hammingDistance, HASH_BIT_COUNT } = require('../perceptualHash');
 const { textSimilarity } = require('./textSimilarity');
+const {
+  getConsolidationThreshold,
+  DEFAULT_CONSOLIDATION_THRESHOLD,
+  MIN_CONSOLIDATION_THRESHOLD,
+  MAX_CONSOLIDATION_THRESHOLD,
+  getConsolidationRadius,
+  DEFAULT_CONSOLIDATION_RADIUS_M,
+  MIN_CONSOLIDATION_RADIUS_M,
+  HAZARD_TYPE_RADIUS_OVERRIDES_M,
+} = require('../../config/consolidationConfig');
 
 const EARTH_RADIUS_M = 6371000;
 const METERS_PER_DEGREE_LAT = 111320;
-
-// Disaster incidents (a flooded stretch of road, a collapsed building's
-// debris field) are physically larger than a single pothole, so the
-// default radius is widened well beyond the civic app's 40m ceiling.
-// Per-hazard-type overrides let a tightly-localized hazard (a single fallen
-// pole) use a tighter radius than a diffuse one (a flooded road segment).
-// Engineering defaults, not fitted.
-const DEFAULT_CONSOLIDATION_RADIUS_M = 150;
-const MIN_CONSOLIDATION_RADIUS_M = 20;
-const HAZARD_TYPE_RADIUS_OVERRIDES_M = {
-  flooded_road: 250,
-  waterlogged_area: 250,
-  blocked_road_debris: 100,
-  fallen_tree: 60,
-  fallen_electric_pole: 60,
-  building_damage: 100,
-  bridge_damage: 150,
-  public_facility_damage: 80,
-};
 
 // Same weighting convention as the civic matcher's scoreCandidate: position
 // is the most direct signal, visual similarity the next most direct
@@ -53,8 +51,13 @@ const MATCH_WEIGHT_TEXT = 0.25;
 
 // Below this combined score, treat even the best in-radius candidate as not
 // a real match and create a new incident instead -- same "no-extra-evidence
-// breakeven point" convention as the civic matcher.
-const MATCH_SCORE_THRESHOLD = 0.5;
+// breakeven point" convention as the civic matcher. Configurable (see
+// config/consolidationConfig.js); this snapshot is the value in effect when
+// this module was first loaded -- findMatchingIncident re-reads the live
+// value on every call via getConsolidationThreshold(), so an env change
+// takes effect without a restart. Kept exported for callers that just want
+// "the threshold" as a number (e.g. the paper equation-pinning test).
+const MATCH_SCORE_THRESHOLD = getConsolidationThreshold();
 
 // Observations older than this are no longer considered for consolidation
 // into -- a disaster incident's situation can change completely in days;
@@ -70,10 +73,6 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
     Math.max(0, Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2)
   );
   return EARTH_RADIUS_M * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function getConsolidationRadius(hazardTypeCode) {
-  return HAZARD_TYPE_RADIUS_OVERRIDES_M[hazardTypeCode] || DEFAULT_CONSOLIDATION_RADIUS_M;
 }
 
 function scoreCandidate({ distance, radius, photoHash, candidateHash, newText, candidateText }) {
@@ -100,15 +99,31 @@ function scoreCandidate({ distance, radius, photoHash, candidateHash, newText, c
  * @param {string} [params.description]
  * @param {string} [params.photoHash] - the new observation's whole-photo
  *   perceptual hash (see services/perceptualHash.js).
+ * @param {number} [params.consolidationThreshold] - overrides the
+ *   env-configured threshold (config/consolidationConfig.js) for this one
+ *   call. Not used by the app itself (which always wants the live,
+ *   operator-configured value); for callers -- tests, the revision-replay
+ *   harness -- that need to compare two specific threshold values directly
+ *   in the same process without mutating process.env.
  * @returns {Promise<object|null>} the matched incident row (with
- *   `_distanceMeters`, `_matchScore`, `_scoreBreakdown`), or null if none
- *   found/matched above threshold -- caller should create a new incident.
+ *   `_distanceMeters`, `_matchScore`, `_scoreBreakdown`, `_consolidationThreshold`),
+ *   or null if none found/matched above threshold -- caller should create a
+ *   new incident.
  */
-async function findMatchingIncident({ supabase, hazardTypeCode, latitude, longitude, description, photoHash } = {}) {
+async function findMatchingIncident({
+  supabase,
+  hazardTypeCode,
+  latitude,
+  longitude,
+  description,
+  photoHash,
+  consolidationThreshold,
+} = {}) {
   const lat = Number(latitude);
   const lon = Number(longitude);
   if (!supabase || !hazardTypeCode || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
+  const threshold = Number.isFinite(consolidationThreshold) ? consolidationThreshold : getConsolidationThreshold();
   const radius = getConsolidationRadius(hazardTypeCode);
   const latDelta = radius / METERS_PER_DEGREE_LAT;
   const metersPerDegreeLon = METERS_PER_DEGREE_LAT * Math.cos((lat * Math.PI) / 180);
@@ -184,19 +199,23 @@ async function findMatchingIncident({ supabase, hazardTypeCode, latitude, longit
   });
 
   const best = scored.reduce((a, b) => (b.matchScore > a.matchScore ? b : a));
+  // Logged on every merge decision (not just a successful merge) -- never
+  // change old behaviour silently: which threshold decided this is always
+  // visible in the server log, whether or not it came from the default.
   console.log(
     `🔎 Incident consolidation scoring for a new ${hazardTypeCode} observation: ` +
       scored.map((s) => `${s.candidate.id}=${s.matchScore.toFixed(2)}`).join(', ') +
-      ` -> best=${best.candidate.id} (${best.matchScore.toFixed(2)}, threshold=${MATCH_SCORE_THRESHOLD})`
+      ` -> best=${best.candidate.id} (${best.matchScore.toFixed(2)}, threshold=${threshold})`
   );
 
-  if (best.matchScore < MATCH_SCORE_THRESHOLD) return null;
+  if (best.matchScore < threshold) return null;
 
   return {
     ...best.candidate,
     _distanceMeters: best.distance,
     _matchScore: best.matchScore,
     _scoreBreakdown: best.breakdown,
+    _consolidationThreshold: threshold,
   };
 }
 
@@ -207,6 +226,10 @@ module.exports = {
   DEFAULT_CONSOLIDATION_RADIUS_M,
   MIN_CONSOLIDATION_RADIUS_M,
   MATCH_SCORE_THRESHOLD,
+  getConsolidationThreshold,
+  DEFAULT_CONSOLIDATION_THRESHOLD,
+  MIN_CONSOLIDATION_THRESHOLD,
+  MAX_CONSOLIDATION_THRESHOLD,
   HAZARD_TYPE_RADIUS_OVERRIDES_M,
   MATCH_WEIGHT_DISTANCE,
   MATCH_WEIGHT_HASH,
