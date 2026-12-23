@@ -275,14 +275,21 @@ describe('Equation 7: dark-zone score D = min(1, (0.55s + 0.45e)*sigma(n) + 0.15
 // =============================================================================
 // 8. Incident consolidation (services/disaster/incidentConsolidation.js)
 //    matchScore = 0.45*distanceScore + 0.30*hashScore + 0.25*textScore;
-//    threshold 0.50; 7-day (168h) consolidation window; neutral 0.5 when
-//    hash or text evidence is missing on either side.
-//    PRE-EXISTING COVERAGE: incidentConsolidation.test.js already pins the
-//    0.45/0.30/0.25 weights, the 0.50 threshold, and the neutral-0.5 behavior
-//    with exact hand-computed matchScore values. NOT previously covered:
-//    the 7-day lookup window (CONSOLIDATION_WINDOW_HOURS is internal and
-//    was never asserted anywhere) -- pinned below via the actual Supabase
-//    query filter the function builds, with no source change needed.
+//    7-day (168h) consolidation window; neutral 0.5 when hash or text
+//    evidence is missing on either side.
+//    UPDATED (paper-fixes branch): the accept/reject threshold on matchScore
+//    is no longer a fixed 0.50 -- it is operator-configurable via the
+//    CONSOLIDATION_THRESHOLD env var (config/consolidationConfig.js),
+//    range [0.30, 0.90], DEFAULT now 0.65. The weights (0.45/0.30/0.25) and
+//    every other equation on this page are UNCHANGED; only this threshold's
+//    default moved, deliberately, per the task that added the config
+//    option. incidentConsolidation.test.js pins the weights, the
+//    neutral-0.5 behavior, and the new config's default/override/rejection
+//    behavior with exact hand-computed matchScore values. NOT previously
+//    covered: the 7-day lookup window (CONSOLIDATION_WINDOW_HOURS is
+//    internal and was never asserted anywhere) -- pinned below via the
+//    actual Supabase query filter the function builds, with no source
+//    change needed.
 // =============================================================================
 describe('Equation 8: consolidation lookup window is exactly 7 days / 168 hours (hand-computed, no source change)', () => {
   function buildCapturingSupabaseMock(capture) {
@@ -311,13 +318,17 @@ describe('Equation 8: consolidation lookup window is exactly 7 days / 168 hours 
     expect(hoursBackUpper).toBeGreaterThanOrEqual(167.999);
   });
 
-  test('match weights 0.45/0.30/0.25 and the 0.50 threshold are unchanged (re-pin alongside the window test for one-file traceability)', () => {
+  test('match weights 0.45/0.30/0.25 are unchanged; the threshold default is now 0.65, not 0.50 (re-pin alongside the window test for one-file traceability)', () => {
     const { matchScore } = scoreCandidate({
       distance: 0, radius: 150, photoHash: 'ffffffffffffffff', candidateHash: '0000000000000000', newText: null, candidateText: null,
     });
     // distanceScore=1 (w=0.45), hashScore=0 (max Hamming distance, w=0.30), textScore=0.5 neutral (w=0.25)
     // matchScore = 0.45*1 + 0.30*0 + 0.25*0.5 = 0.45 + 0 + 0.125 = 0.575
     expect(matchScore).toBeCloseTo(0.575, 9);
-    expect(MATCH_SCORE_THRESHOLD).toBe(0.5);
+    // MATCH_SCORE_THRESHOLD is a module-load-time snapshot of
+    // getConsolidationThreshold() -- 0.65 here because CONSOLIDATION_THRESHOLD
+    // is unset in the test environment, pinning the new DEFAULT rather than
+    // a fixed constant (see config/consolidationConfig.js).
+    expect(MATCH_SCORE_THRESHOLD).toBe(0.65);
   });
 });

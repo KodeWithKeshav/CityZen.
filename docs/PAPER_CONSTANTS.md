@@ -109,7 +109,9 @@ expression instead of importing an export.
 | Landslide/washout tier: critical | 0.75 | services/disaster/multiHazard/landslideWashoutService.js | inline | 47 |
 | Landslide/washout tier: high | 0.52 | services/disaster/multiHazard/landslideWashoutService.js | inline | 48 |
 | Landslide/washout tier: moderate | 0.30 | services/disaster/multiHazard/landslideWashoutService.js | inline | 49 |
-| Consolidation match threshold | 0.5 | services/disaster/incidentConsolidation.js | MATCH_SCORE_THRESHOLD | 57 |
+| Consolidation match threshold (default) | 0.65 | config/consolidationConfig.js | DEFAULT_CONSOLIDATION_THRESHOLD | 14 |
+| Consolidation match threshold (min allowed) | 0.3 | config/consolidationConfig.js | MIN_CONSOLIDATION_THRESHOLD | 15 |
+| Consolidation match threshold (max allowed) | 0.9 | config/consolidationConfig.js | MAX_CONSOLIDATION_THRESHOLD | 16 |
 
 ---
 
@@ -117,16 +119,16 @@ expression instead of importing an export.
 
 | Constant | Value | File | Export path | Line |
 |---|---|---|---|---|
-| Default consolidation radius | 150 m | services/disaster/incidentConsolidation.js | DEFAULT_CONSOLIDATION_RADIUS_M | 33 |
-| Min consolidation radius | 20 m | services/disaster/incidentConsolidation.js | MIN_CONSOLIDATION_RADIUS_M | 34 |
-| Consolidation radius override: flooded_road | 250 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.flooded_road | 36 |
-| Consolidation radius override: waterlogged_area | 250 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.waterlogged_area | 37 |
-| Consolidation radius override: blocked_road_debris | 100 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.blocked_road_debris | 38 |
-| Consolidation radius override: fallen_tree | 60 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.fallen_tree | 39 |
-| Consolidation radius override: fallen_electric_pole | 60 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.fallen_electric_pole | 40 |
-| Consolidation radius override: building_damage | 100 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.building_damage | 41 |
-| Consolidation radius override: bridge_damage | 150 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.bridge_damage | 42 |
-| Consolidation radius override: public_facility_damage | 80 m | services/disaster/incidentConsolidation.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.public_facility_damage | 43 |
+| Default consolidation radius | 150 m | config/consolidationConfig.js | DEFAULT_CONSOLIDATION_RADIUS_M | 39 |
+| Min consolidation radius | 20 m | config/consolidationConfig.js | MIN_CONSOLIDATION_RADIUS_M | 40 |
+| Consolidation radius override: flooded_road | 250 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.flooded_road | 42 |
+| Consolidation radius override: waterlogged_area | 250 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.waterlogged_area | 43 |
+| Consolidation radius override: blocked_road_debris | 100 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.blocked_road_debris | 44 |
+| Consolidation radius override: fallen_tree | 60 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.fallen_tree | 45 |
+| Consolidation radius override: fallen_electric_pole | 60 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.fallen_electric_pole | 46 |
+| Consolidation radius override: building_damage | 100 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.building_damage | 47 |
+| Consolidation radius override: bridge_damage | 150 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.bridge_damage | 48 |
+| Consolidation radius override: public_facility_damage | 80 m | config/consolidationConfig.js | HAZARD_TYPE_RADIUS_OVERRIDES_M.public_facility_damage | 49 |
 | Access-loss primary radius | 5000 m | services/disaster/accessibilityIndex.js | PRIMARY_RADIUS_M | 31 |
 | Access-loss secondary radius | 15000 m | services/disaster/accessibilityIndex.js | SECONDARY_RADIUS_M | 32 |
 | Emergency facility search radius (OSRM) | 12000 m | services/disaster/multiHazard/roadNetworkIsolation.js | FACILITY_SEARCH_RADIUS_M | 53 |
