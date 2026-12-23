@@ -1,5 +1,7 @@
 # Pre-registration notes for the quick-drainage event (E12)
 
+**Exploratory. Not used in the paper. No source states a drain time for the quick rows.**
+
 This file, and `E12_outcomes_quick_drainage.csv`, are committed in the same commit,
 BEFORE `computeFloodRetentionIndex` (via `replay_live.js`'s logic) is ever run against
 any locality below. After that commit, the outcomes file is not edited to fit the
@@ -23,7 +25,7 @@ Minute/Citizen Matters/South First/ThePrint/inkl/Times of India) found that **qu
 for any Chennai flood event checked, including Nov 2017 -- news coverage is
 structurally biased toward places that stayed flooded, because a place draining
 normally is not a story. This matches the finding already recorded in
-`PREREGISTRATION_NOTES.md` for the original 31-locality dataset: "despite a deliberate
+`S4_replay_preregistration_notes.md` for the original 31-locality dataset: "despite a deliberate
 search for a 'quick' (<=24h) example in all three events, no locality survived
 verification in that class."
 
