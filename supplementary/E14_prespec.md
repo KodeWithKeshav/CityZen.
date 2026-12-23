@@ -64,8 +64,11 @@ over) — stated here, before any value is computed, not as a post-hoc excuse.
 - **F2 local relief within 1km** = focal max − focal min within a
   1km-radius circular window. Direction: **low = more retention** (flatter
   surroundings hold water rather than letting it run off downhill).
-- **F3 depression depth** = filled DEM (pysheds priority-flood fill,
-  `grid.fill_depressions`) − raw DEM, before flat resolution. Direction:
+- **F3 depression depth** = filled DEM (pysheds priority-flood fill:
+  `grid.fill_pits` for single-cell pits, then `grid.fill_depressions` for
+  multi-cell basins — together the full fill a priority-flood algorithm
+  does in one pass; pysheds splits it into these two calls) − raw DEM,
+  before flat resolution. Direction:
   **high = more retention** (a deeper closed depression here holds more
   water before it can spill out).
 - **F4 topographic wetness index** = ln(a / tan(beta)), with `a` the
