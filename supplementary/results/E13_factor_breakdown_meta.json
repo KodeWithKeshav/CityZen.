@@ -1,0 +1,281 @@
+[
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Pallikaranai",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.3015666675140947,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Thoraipakkam",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.5388721933445472,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Valasavakkam",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.36793652388229353,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Kodungaiyur",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.22657190357734341,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Taramani",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.42869971808439233,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Vyasarpadi",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.2033585690941584,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Velachery",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.4522113226969894,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Madipakkam",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.4712962371938545,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Adyar",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.21515599134679722,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Thiruvanmiyur",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.0895903750046766,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event A: Cyclone Michaung (Chennai, 3-8 Dec 2023)",
+    "locality": "Old Washermenpet (Ramadoss Nagar)",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.76,
+    "slopeDeg": 0.09128131597833831,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Cochin International Airport (Nedumbassery)",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.03999999999996,
+    "slopeDeg": 0.1687266088855743,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Aluva",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.03999999999996,
+    "slopeDeg": 0.8436318762669974,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "North Kalamassery (SCMS Cochin School of Business)",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 474.03999999999996,
+    "slopeDeg": 0.9255764343317735,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Ranni",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 335.42,
+    "slopeDeg": 1.8704517501327937,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Aranmula",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 335.42,
+    "slopeDeg": 0.770513294545198,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Kuttoor",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 335.42,
+    "slopeDeg": 0.9398104494627977,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Thirumoolapuram",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 335.42,
+    "slopeDeg": 2.513243246242784,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event B: Kerala floods (Aug 2018)",
+    "locality": "Vallamkulam",
+    "rootWetness": 0.99,
+    "cumulativeRainfallMm": 335.42,
+    "slopeDeg": 0.22583926395050888,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Begumpet",
+    "rootWetness": 0.94,
+    "cumulativeRainfallMm": 143.6,
+    "slopeDeg": 0.6113355789735254,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Ameerpet",
+    "rootWetness": 0.94,
+    "cumulativeRainfallMm": 143.6,
+    "slopeDeg": 0.4790337091041739,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Madhapur",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 0.965304128688318,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Tulasi Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 1.0668353208148873,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Rajiv Gandhi Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 1.0549308125487205,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Adarsha Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 0.9582406763022877,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Pragathi Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 0.7145453559366947,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Laxmi Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 0.09735851324398571,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Chandra Nagar",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 1.154293373498548,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Al Jubail Colony",
+    "rootWetness": 0.94,
+    "cumulativeRainfallMm": 143.6,
+    "slopeDeg": 0.7036088922383382,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Nadeem Colony (Tolichowki)",
+    "rootWetness": 0.91,
+    "cumulativeRainfallMm": 140.36,
+    "slopeDeg": 1.3503253564093627,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  },
+  {
+    "event": "Event C: Hyderabad urban floods (Oct 2020)",
+    "locality": "Osman Nagar",
+    "rootWetness": 0.94,
+    "cumulativeRainfallMm": 143.6,
+    "slopeDeg": 2.468878801133286,
+    "drainageFeedStatus": "failed (timeout of 8000ms exceeded)",
+    "drainageAvailable": false
+  }
+]
