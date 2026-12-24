@@ -70,6 +70,7 @@
 - [Documentation](#documentation)
 - [Testing](#testing)
 - [Reproducing the Evaluations](#reproducing-the-evaluations)
+- [Paper Figures](#paper-figures)
 - [Deployment](#deployment)
 - [Authors](#authors)
 - [Contributing](#contributing)
@@ -187,7 +188,7 @@ language described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## System Architecture
 
 <p align="center">
-  <img src="docs/screenshots/architecture_diagram.png" alt="CityZen system architecture diagram" width="100%" />
+  <img src="docs/screenshots/architecture_diagram.jpg" alt="CityZen system architecture diagram" width="100%" />
 </p>
 
 A full breakdown of the request flow, the priority-engine math, and every
@@ -410,7 +411,7 @@ This section maps each table and figure of the paper to the script that produces
 | Section 5.6 text | Dark-zone sensitivity | `supplementary/scripts/run_darkzone_suppression.py` | `R8_darkzone_sensitivity.csv` |
 | Tables 11 and 12 | Retention index replay on three floods (31 pre-registered localities) | `supplementary/replay_live.js`, `supplementary/e13_factor_breakdown.js` | `E9_outcomes.csv` (pre-registered input, not generated), `E10_replay_live.csv`, `E13_factor_breakdown.csv`, `E13_factor_breakdown_meta.json` |
 | Table 13 | Terrain features against waterlogging hours | `supplementary/e14_terrain_features.py` | `E14_terrain_features.csv`, `E14_summary.csv`, `E14_summary.json` |
-| Figures 4 and 5 | Study areas and replay index | `supplementary/make_maps_and_replay_figure.py` (on `paper-evidence`, not `main` — see Notes) | `supplementary/figures/Fig4_study_area.pdf`/`.png`, `Fig5_replay_index.pdf`/`.png` |
+| Figures 4 and 5 | Study areas and replay index | `supplementary/make_maps_and_replay_figure.py` (on `paper-evidence`, not `main` — see Notes) | `supplementary/figures/Fig4_study_area.jpg`, `Fig5_replay_index.jpg` (final, submission versions) |
 
 Committed copies of the R-series files are in `supplementary/results/R_series/`.
 
@@ -463,10 +464,49 @@ cd ../backend && npm test
 - `E11_consolidation_js_replay.csv` and the other `E11_*` files come from a separate JS-vs-Python consolidation parity check (`supplementary/scripts/consolidation_js_replay.js`), not from the retention-index replay in Tables 11 and 12.
 - `E12_outcomes_quick_drainage.csv` and `E13_replay_quick_drainage.csv` are a separate, exploratory quick-drainage robustness check. `supplementary/results/S5_quick_drainage_preregistration_notes.md` states this check is "not used in the paper" — they do not support any numbered table.
 - `E6_retention.csv` (Table 7) has no committed copy in `supplementary/results/` yet, even though the script that produces it is in the repo and runs correctly once invoked from `supplementary/`.
-- `make_maps_and_replay_figure.py` and `Fig4_study_area.pdf`/`.png` currently exist only on the unpushed `paper-evidence` branch, not on `main` — this row cannot be reproduced from `main` until that branch is merged.
+- `make_maps_and_replay_figure.py` (the script that drew draft versions of Figs. 4/5) currently exists only on the unpushed `paper-evidence` branch, not on `main` — so this specific script can't be re-run from `main` yet. The final, submission versions of `Fig4_study_area.jpg` and `Fig5_replay_index.jpg` are committed directly (see "Paper Figures" below) and don't depend on that branch.
 - Replaying against live NASA POWER, Overpass and Open-Elevation data (`replay_live.js`, `e13_factor_breakdown.js`, `e14_terrain_features.py`) is not seed-controlled the way the R-series is: these call live external services, so exact reproduction depends on those services' current responses, not just a fixed seed.
 - Raw citizen reports are not part of the repository. All evaluations use synthetic scenes, public data feeds and published reports.
 - The paper cites the repository by release tag, not by commit.
+
+## Paper Figures
+
+The final, submission versions of the paper's figures, committed under [`supplementary/figures/`](supplementary/figures/):
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Graphical_abstract.jpg" alt="Graphical abstract" width="100%" /><br/>
+      <sub>Graphical abstract — from scattered citizen reports to a ranked, evidence-based queue</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Fig1_architecture.jpg" alt="Fig. 1 - system architecture" width="100%" /><br/>
+      <sub>Fig. 1 — system architecture (clients, evidence pipeline, priority/hazard engines, data and feeds)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Fig2_evidence_flow.jpg" alt="Fig. 2 - evidence flow" width="100%" /><br/>
+      <sub>Fig. 2 — evidence state machine (reported &rarr; ai_assessed &rarr; corroborated &rarr; human_reviewed)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Fig3_dark_zone_score.jpg" alt="Fig. 3 - dark-zone score" width="100%" /><br/>
+      <sub>Fig. 3 — dark-zone score vs. citizen reports, by alert severity and area density</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Fig4_study_area.jpg" alt="Fig. 4 - study areas" width="100%" /><br/>
+      <sub>Fig. 4 — study areas: Chennai, Central Kerala, Hyderabad, and the 31 replay localities</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="supplementary/figures/Fig5_replay_index.jpg" alt="Fig. 5 - replay index" width="100%" /><br/>
+      <sub>Fig. 5 — Flood Retention Index replayed against observed drainage outcomes, by event</sub>
+    </td>
+  </tr>
+</table>
+
+`Fig1_architecture.jpg` is also the current [System Architecture](#system-architecture) diagram above; it replaced an older diagram from the platform's earlier civic-complaint-only framing, which predated the disaster-research redesign described at the top of this README. `docs/ARCHITECTURE.md`'s surrounding text still describes that earlier civic-complaint pipeline and has not yet been rewritten for the redesign — only its embedded diagram was updated here.
 
 ## Deployment
 
