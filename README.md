@@ -71,7 +71,7 @@
 - [Testing](#testing)
 - [Reproducing the Evaluations](#reproducing-the-evaluations)
 - [Deployment](#deployment)
-- [Project Team](#project-team)
+- [Authors](#authors)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -481,17 +481,16 @@ cd ../backend && npm test
   [Expo Application Services (EAS)](https://expo.dev/eas); configuration is
   in `frontend/app/eas.json`.
 
-## Project Team
+## Authors
 
-CityZen was designed and built by:
-
-| Name | Roll Number |
-|---|---|
-| Keshav S | CB.SC.U4CSE23222 |
-| Vimal HariHar S K | CB.SC.U4CSE23254 |
-| Arun N | CB.SC.U4CSE23406 |
-| Kokul M | CB.SC.U4CSE23462 |
-| Ravula Akshith | CB.SC.U4CSE23648 |
+| Name | Role | Roll Number | Email | Affiliation |
+|---|---|---|---|---|
+| Dr. Prathilothamai M | Corresponding author | — | m_prathilothamai@cb.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
+| Keshav S | Author | CB.SC.U4CSE23222 | cb.sc.u4cse23222@cb.students.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
+| Vimal HariHar S K | Author | CB.SC.U4CSE23254 | cb.sc.u4cse23254@cb.students.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
+| Arun N | Author | CB.SC.U4CSE23406 | cb.sc.u4cse23406@cb.students.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
+| Kokul M | Author | CB.SC.U4CSE23462 | cb.sc.u4cse23462@cb.students.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
+| Ravula Akshith | Author | CB.SC.U4CSE23648 | cb.sc.u4cse23648@cb.students.amrita.edu | Department of Computer Science and Engineering, Amrita School of Computing, Amrita Vishwa Vidyapeetham, Coimbatore, India |
 
 ## Contributing
 
