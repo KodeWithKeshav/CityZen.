@@ -1,0 +1,13 @@
+scenario,detector,hidden_impact_zones_per_event,flagged_zones_per_event,precision,recall,F1,false_alarm_rate
+none,platform,0.3,0.0,,0.0,,0.0
+none,silence_only,0.3,0.13,0.0,0.0,,0.003
+none,hazard_only,0.3,40.97,0.007,1.0,0.047,0.818
+random,platform,9.9,0.0,,0.0,,0.0
+random,silence_only,9.9,0.77,0.429,0.03,0.189,0.011
+random,hazard_only,9.9,40.97,0.239,0.987,0.38,0.778
+clustered,platform,5.83,0.47,0.889,0.085,0.442,0.001
+clustered,silence_only,5.83,2.53,0.752,0.299,0.462,0.017
+clustered,hazard_only,5.83,40.97,0.142,0.99,0.249,0.796
+clustered with outage signal,platform,5.83,0.63,0.848,0.097,0.403,0.002
+clustered with outage signal,silence_only,5.83,2.53,0.752,0.299,0.462,0.017
+clustered with outage signal,hazard_only,5.83,40.97,0.142,0.99,0.249,0.796

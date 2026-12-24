@@ -1,0 +1,6 @@
+scorer,tuned_threshold
+distance only,0.75
+image only,0.6
+text only,0.55
+equal weights,0.6
+proposed weights,0.65

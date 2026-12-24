@@ -1,0 +1,18 @@
+factor,value,precision,recall,F1,false_alarm_rate
+evaluation radius (km),5.0,0.388,0.805,0.522,0.156
+evaluation radius (km),10.0,0.646,0.352,0.493,0.026
+evaluation radius (km),20.0,0.848,0.097,0.403,0.002
+evaluation radius (km),35.0,1.0,0.005,0.25,0.0
+reporting window (h),12.0,0.334,0.52,0.415,0.145
+reporting window (h),24.0,0.625,0.336,0.47,0.028
+reporting window (h),48.0,0.848,0.097,0.403,0.002
+exposure misclassified (share),0.0,0.848,0.097,0.403,0.002
+exposure misclassified (share),0.2,0.85,0.088,0.412,0.001
+exposure misclassified (share),0.4,0.879,0.109,0.453,0.001
+outage sensitivity,0.0,1.0,0.085,0.442,0.0
+outage sensitivity,0.3,0.85,0.094,0.435,0.001
+outage sensitivity,0.6,0.848,0.097,0.403,0.002
+outage sensitivity,0.9,0.861,0.109,0.418,0.002
+reference threshold (damaged sites),5.0,0.939,0.073,0.307,0.002
+reference threshold (damaged sites),10.0,0.848,0.097,0.403,0.002
+reference threshold (damaged sites),15.0,0.455,0.076,0.446,0.008

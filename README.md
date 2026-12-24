@@ -69,6 +69,7 @@
   - [Running the Project](#running-the-project)
 - [Documentation](#documentation)
 - [Testing](#testing)
+- [Reproducing the Evaluations](#reproducing-the-evaluations)
 - [Deployment](#deployment)
 - [Project Team](#project-team)
 - [Contributing](#contributing)
@@ -383,6 +384,89 @@ npm run test
 ```
 
 Covers the authentication context and the centralized API client.
+
+## Reproducing the Evaluations
+
+This section maps each table and figure of the paper to the script that produces it and to the file that holds its numbers. All synthetic experiments use fixed random seeds; the R-series CSVs below were regenerated from these scripts and compared numerically against the committed copies (tolerance 1e-9) — all 9 matched exactly.
+
+### Requirements
+
+- Python 3 with `numpy`, `pandas` and `scipy` for the R-series and retention-index scripts (`pip install numpy pandas scipy`)
+- `e14_terrain_features.py` additionally needs `rasterio`, `pysheds`, `pyosmium` (imported as `osmium`), `shapely`, `pyproj` and `scikit-learn`. `rasterio` needs a prebuilt wheel (`pip install --only-binary=:all: rasterio`); `pysheds` is used instead of `richdem`, which has no installable wheel on all platforms.
+- Node.js, for the replay and consolidation-parity scripts and the unit tests (`cd backend && npm install`)
+- No GPU is needed for the synthetic experiments. `e14_terrain_features.py` needs external DEM and OSM data not committed to this repo — see `supplementary/README.md`.
+
+### Which Script Reproduces Which Result
+
+| Paper item | What it shows | Script | Output file |
+|---|---|---|---|
+| Table 6 | Priority scores with hidden dimensions (missingness) | `supplementary/scripts/run_revision_experiments.py` | `R1_missingness.csv` |
+| Section 5.2 text | Weight sensitivity | `supplementary/scripts/run_revision_experiments.py` | `R2_weight_sensitivity.csv` |
+| Table 7 | Retention index under missing factors and shifted scores | `supplementary/scripts/run_retention_test.py` | `E6_retention.csv` (not yet committed — see Notes) |
+| Table 8 | Consolidation of synthetic reports, with threshold tuning | `supplementary/scripts/run_revision_experiments.py` | `R3_consolidation_ablation.csv`, `R3a_tuned_thresholds.csv` |
+| Table 9 | Consolidation under stress | `supplementary/scripts/run_revision_experiments.py` | `R4_consolidation_stress.csv` |
+| Section 5.5 text | Consolidation sensitivity and order dependence | `supplementary/scripts/run_revision_experiments.py` | `R5_consolidation_sensitivity.csv`, `R6_order_dependence.csv` |
+| Table 10 | Dark-zone screen under report suppression | `supplementary/scripts/run_darkzone_suppression.py` | `R7_darkzone_suppression.csv` |
+| Section 5.6 text | Dark-zone sensitivity | `supplementary/scripts/run_darkzone_suppression.py` | `R8_darkzone_sensitivity.csv` |
+| Tables 11 and 12 | Retention index replay on three floods (31 pre-registered localities) | `supplementary/replay_live.js`, `supplementary/e13_factor_breakdown.js` | `E9_outcomes.csv` (pre-registered input, not generated), `E10_replay_live.csv`, `E13_factor_breakdown.csv`, `E13_factor_breakdown_meta.json` |
+| Table 13 | Terrain features against waterlogging hours | `supplementary/e14_terrain_features.py` | `E14_terrain_features.csv`, `E14_summary.csv`, `E14_summary.json` |
+| Figures 4 and 5 | Study areas and replay index | `supplementary/make_maps_and_replay_figure.py` (on `paper-evidence`, not `main` — see Notes) | `supplementary/figures/Fig4_study_area.pdf`/`.png`, `Fig5_replay_index.pdf`/`.png` |
+
+Committed copies of the R-series files are in `supplementary/results/R_series/`.
+
+### Steps
+
+```bash
+# 1. Install
+pip install numpy pandas scipy
+cd backend && npm install && cd ..
+
+# 2. Synthetic experiments: R-series (each script writes to ./results_revision/ in the folder where it is run)
+cd supplementary/scripts
+python3 -I run_revision_experiments.py     # R1, R2, R3, R3a, R4, R5, R6
+python3 -I run_darkzone_suppression.py     # R7, R8
+cd ..
+
+# 3. Synthetic experiment: retention index (E6) -- must run from supplementary/, not supplementary/scripts/,
+#    because it reads and writes a relative "results/" path
+python3 -I scripts/run_retention_test.py
+
+# 4. Compare the R-series with the committed copies, numerically (a plain text diff can show false
+#    differences from floating-point formatting even when values match within 1e-9; a few R2/R7
+#    cells are blank/NaN by design, so NaN must compare equal to NaN, not as a difference)
+python3 -c "
+import pandas as pd, pathlib as p
+for f in sorted(p.Path('scripts/results_revision').glob('*.csv')):
+    a, b = pd.read_csv(f), pd.read_csv(p.Path('results/R_series') / f.name)
+    def col_ok(c):
+        if pd.api.types.is_numeric_dtype(a[c]):
+            return ((a[c].isna() & b[c].isna()) | (a[c] - b[c]).abs().le(1e-9)).all()
+        return (a[c].astype(str) == b[c].astype(str)).all()
+    same = a.shape == b.shape and all(col_ok(c) for c in a.columns)
+    print(f.name, 'OK' if same else 'DIFFERS')
+"
+
+# 5. Replay on the three floods and terrain features (run from supplementary/; these scripts are
+#    not in supplementary/scripts/)
+node replay_live.js
+node e13_factor_breakdown.js
+python3 e14_terrain_features.py            # needs the external data listed in supplementary/README.md
+
+# 6. Unit tests of the platform code
+cd ../backend && npm test
+```
+
+### Notes
+
+- `run_experiments.py` is an earlier script. Its missing-data and consolidation outputs are superseded by R1 and R3 and are not used in the paper.
+- The terrain script needs external elevation and OSM data. The sources and download steps are in `supplementary/README.md`.
+- `E11_consolidation_js_replay.csv` and the other `E11_*` files come from a separate JS-vs-Python consolidation parity check (`supplementary/scripts/consolidation_js_replay.js`), not from the retention-index replay in Tables 11 and 12.
+- `E12_outcomes_quick_drainage.csv` and `E13_replay_quick_drainage.csv` are a separate, exploratory quick-drainage robustness check. `supplementary/results/S5_quick_drainage_preregistration_notes.md` states this check is "not used in the paper" — they do not support any numbered table.
+- `E6_retention.csv` (Table 7) has no committed copy in `supplementary/results/` yet, even though the script that produces it is in the repo and runs correctly once invoked from `supplementary/`.
+- `make_maps_and_replay_figure.py` and `Fig4_study_area.pdf`/`.png` currently exist only on the unpushed `paper-evidence` branch, not on `main` — this row cannot be reproduced from `main` until that branch is merged.
+- Replaying against live NASA POWER, Overpass and Open-Elevation data (`replay_live.js`, `e13_factor_breakdown.js`, `e14_terrain_features.py`) is not seed-controlled the way the R-series is: these call live external services, so exact reproduction depends on those services' current responses, not just a fixed seed.
+- Raw citizen reports are not part of the repository. All evaluations use synthetic scenes, public data feeds and published reports.
+- The paper cites the repository by release tag, not by commit.
 
 ## Deployment
 

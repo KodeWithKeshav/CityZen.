@@ -1,0 +1,4 @@
+density,ARI_between_orders,ARI_lo,ARI_hi,abs_F1_difference
+dense,0.414,0.385,0.444,0.024
+medium,0.658,0.646,0.67,0.021
+sparse,0.877,0.867,0.888,0.014

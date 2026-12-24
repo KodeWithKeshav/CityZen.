@@ -1,0 +1,5 @@
+weights,tau,tau_p5,tier_agreement,agreement_p5,high_priority_under_triage,pair_reversal_rate
+"Dirichlet, narrow (concentration 100)",0.872,0.797,0.924,0.876,0.102,0.064
+"Dirichlet, wide (concentration 25)",0.758,0.632,0.847,0.758,0.18,0.121
+equal weights,0.805,,0.883,,0.253,0.098
+tier boundaries shifted by 0.025 or 0.05,,,0.815,0.752,,
